@@ -1,9 +1,14 @@
+import "./App.css";
+import Box from "./components/box";
 
-import './App.css';
 
 function App() {
   return (
-    <><h2>Hello world</h2>
+    <>
+      {/* props are inputs passed into components passed from parents that renders that component */}
+      <h2>this is stateless functional component</h2>
+      <Box text='Hi, Salar'
+      subtitle="HI react!"/>
     </>
   );
 }
