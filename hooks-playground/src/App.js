@@ -1,31 +1,32 @@
-import React, { useState } from 'react'
-
-const App = () => {
-  const [actived,setActived]=useState(false)
-  const buttonText=actived?'Active':'Inactive';
-  function change(){
-    setActived(!actived)
+import { useState } from "react";
+function App() {
+  const [city, setCity] = useState("");
+  const [country, setCountry] = useState("");
+  function handleCity(e) {
+    setCity(e.target.value)
   }
-  const [count,setCount]=useState(0)
-  function Increase(){
-    setCount(count=>count+1);
+  function handleCountry(e) {
+    setCountry(e.target.value)
   }
-  function Decrease(){
-    setCount(count=>count-1);
-  }
-  
   return (
     <>
-    <button onClick={change}>
-      {buttonText}
-    </button>
-    <h5>{count}</h5>
-    <button onClick={Increase}>+</button>
-    <button onClick={Decrease}>-</button>
-    
-
+      <h2>input fields</h2>
+      <input
+        type="text"
+        value={city}
+        onChange={handleCity}
+        placeholder="city"
+      />
+      <input
+        type="text"
+        value={country}
+        onChange={handleCountry}
+        placeholder="country"
+      />
+      <div>
+        you live {city} {country}
+      </div>
     </>
-  )
+  );
 }
-
-export default App
+export default App;
