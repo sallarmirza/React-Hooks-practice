@@ -1,16 +1,18 @@
-import "./App.css";
-import Box from "./components/box";
+import React, { useState } from 'react'
 
-
-function App() {
+const App = () => {
+  const [actived,setActived]=useState(false)
+  const buttonText=actived?'Active':'Inactive';
+  function change(){
+    setActived(!actived)
+  }
   return (
     <>
-      {/* props are inputs passed into components passed from parents that renders that component */}
-      <h2>this is stateless functional component</h2>
-      <Box text='Hi, Salar'
-      subtitle="HI react!"/>
+    <button onClick={change}>
+      {buttonText}
+    </button>
     </>
-  );
+  )
 }
 
-export default App;
+export default App
